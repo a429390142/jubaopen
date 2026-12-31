@@ -175,7 +175,7 @@ nav button svg{display:block}
 .cp i{position:absolute;top:3px;right:5px;font-style:normal;font-size:11px;font-weight:800;color:var(--down)}
 #rotBox{margin-top:8px;padding:10px 8px 8px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
 #rotBox .rotsvg{margin:0}
-#fRules table{table-layout:fixed;width:100%}#fRules table td,#fRules table th{white-space:normal;overflow-wrap:anywhere}
+#s-rules table{table-layout:fixed;width:100%}#s-rules table td,#s-rules table th{white-space:normal;overflow-wrap:anywhere}
 .rotstate{font-size:13px;font-weight:600;margin-top:2px;text-align:center}
 .rotleg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:4px;font-size:12px;color:var(--sub);align-items:center}
 .rotleg .rl{display:inline-flex;align-items:center;gap:5px}
@@ -197,41 +197,17 @@ nav button svg{display:block}
 #signalRadar .rgap{margin-left:auto;text-align:right;color:var(--warn);font-size:12.5px;line-height:1.4}
 #signalRadar .rsum{margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--hl);font-size:13px;line-height:1.55}
 @media (max-width:759px){#signalRadar .rrow{flex-wrap:wrap;row-gap:2px}#signalRadar .rgap{margin-left:24px;flex-basis:100%;text-align:left}}
-/* ---- v6.6 布局精简 ---- */
-details.fold{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px}
-details.fold>summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:13.5px;color:var(--acc);list-style:none}
-details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary::after{content:"展开 ▾";float:right;color:var(--sub);font-weight:500;font-size:12px}
-details.fold[open]>summary::after{content:"收起 ▴"}
-details.fold[open]{padding-bottom:6px}
-details.fold .card{box-shadow:none;margin-top:10px}
-details.fold table{margin-top:6px}
-.hero{padding:14px 16px 10px;border-radius:18px}.hero .overline{display:none}.hero h1{font-size:20px}
-.chips .chip{font-size:11px;padding:3px 7px}.hero-meta{font-size:11.5px;margin-top:6px}
-.card{box-shadow:none;padding:14px 14px;margin-top:10px;border-color:#e3e7ee}
-.card>.overline{display:none}.card h2{font-size:15px;margin:0 0 8px}
-.note{font-size:11.5px;line-height:1.5}
-#ovMain{padding-top:12px}
-.flowline{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:var(--soft);font-size:13px;line-height:1.5;margin-bottom:8px}
-.fl-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;margin-top:6px}
-#ovNow .nowleg{padding:11px 12px}
-#ovCurve svg{max-height:200px}
-.barbtn .sub{display:none}.barbtn{margin-top:8px}
-
 /* ---- 桌面：双列布局 ---- */
 @media (min-width:760px){
   .wrap{max-width:760px;padding:20px 16px 96px}
   nav{max-width:760px}
   section.on{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   section.on>*{margin-top:0}
-  section.on>:first-child,section.on>.pagehead,section.on>.verdict,section.on>#signalRadar,section.on>details,#s-log>*{grid-column:1/-1}
-  #fRules[open]{columns:2;column-gap:14px}
-  #fRules .card,#fRules details{display:inline-block;width:100%;break-inside:avoid;-webkit-column-break-inside:avoid;margin-top:12px}
+  section.on>:first-child,section.on>.pagehead,section.on>.verdict,section.on>#signalRadar,section.on>details,#ovCurve,#s-log>*{grid-column:1/-1}
   #s-ov.on>:first-child{grid-column:auto}
-  #s-park.on{display:block;columns:2;column-gap:14px}
-  #s-park.on>*{break-inside:avoid;-webkit-column-break-inside:avoid;margin-top:12px}
-  #s-park.on>.pagehead,#s-park.on>.verdict{column-span:all;margin-top:0}
-  #s-park.on>details{margin-top:12px}
+  #s-park.on,#s-rules.on{display:block;columns:2;column-gap:14px}
+  #s-park.on>*,#s-rules.on>*{break-inside:avoid;-webkit-column-break-inside:avoid;margin-top:12px}
+  #s-park.on>.pagehead,#s-rules.on>.pagehead,#s-park.on>.verdict,#s-rules.on>details{column-span:all;margin-top:0}
   section.on>.pagehead{margin:0 0 4px}
   .rotsvg{max-width:420px;margin:2px auto}
   #ovCurve svg{max-width:520px;margin:0 auto}
@@ -246,7 +222,7 @@ details.fold table{margin-top:6px}
   .wrap{max-width:none;padding:0;min-height:0}
   section{display:block!important}
   section.on>*{display:block!important;margin-top:10px}
-  #s-park.on,#fRules{columns:auto!important}
+  #s-park.on,#s-rules.on{columns:auto!important}
   .card{box-shadow:none;border:1px solid #c9ced8;break-inside:avoid;page-break-inside:avoid}
   .pagehead{break-after:avoid;page-break-after:avoid}
   svg{max-width:100%;height:auto}
@@ -257,7 +233,7 @@ details.fold table{margin-top:6px}
 </head>
 <body>
 <div id="splash" aria-hidden="true"><style>#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(135deg,#fa5442 0%,#e82c2c 50%,#bc1416 100%);color:#fff;transition:opacity .45s ease;cursor:pointer;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}#splash.hide{opacity:0;pointer-events:none}#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% -10%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%);pointer-events:none}#splash .mark{position:relative;width:min(64vw,300px);margin:0 -6%;aspect-ratio:1;filter:drop-shadow(0 10px 14px rgba(120,10,10,.35))}#splash .st{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(-20% 100% -20% -10%);animation:splash-wipe .55s cubic-bezier(.2,.7,.2,1) forwards}#splash .st:nth-child(2){animation-delay:.14s}#splash .st:nth-child(3){animation-delay:.28s}@keyframes splash-wipe{to{clip-path:inset(-20% -10% -20% -10%)}}#splash .nm{font-size:min(8.5vw,36px);font-weight:700;letter-spacing:.18em;margin-left:.18em;opacity:0;animation:splash-in .5s .45s ease forwards;text-shadow:0 2px 8px rgba(0,0,0,.18)}#splash .sub{font-size:13px;letter-spacing:.1em;color:rgba(255,255,255,.85);opacity:0;animation:splash-in .5s .65s ease forwards}@keyframes splash-in{to{opacity:1}}#splash .hint{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));font-size:11px;color:rgba(255,255,255,.6);opacity:0;animation:splash-in .4s .9s ease forwards}@media (prefers-reduced-motion:reduce){#splash{display:none!important}}</style><div class="mark"><svg class="st" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="sg0" gradientUnits="userSpaceOnUse" x1="64" y1="448" x2="394" y2="218"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd678"/></linearGradient></defs><g fill="url(#sg0)"><path d="M65.7,450.5L79.8,441.3L93.8,432.1L107.8,422.9L121.9,413.8L135.9,404.6L149.9,395.4L164.0,386.2L178.0,377.1L192.0,367.9L206.1,358.7L220.1,349.6L234.1,340.4L248.2,331.2L262.2,322.0L276.3,312.9L290.3,303.7L304.3,294.5L318.4,285.3L332.4,276.2L346.4,267.0L360.5,257.8L374.5,248.7L388.5,239.5L402.6,230.3L385.4,205.7L372.0,215.7L358.5,225.7L345.0,235.7L331.6,245.7L318.1,255.7L304.6,265.7L291.2,275.6L277.7,285.6L264.2,295.6L250.8,305.6L237.3,315.6L223.9,325.6L210.4,335.6L196.9,345.6L183.5,355.6L170.0,365.6L156.5,375.6L143.1,385.6L129.6,395.6L116.1,405.6L102.7,415.6L89.2,425.6L75.7,435.5L62.3,445.5Z"/><circle cx="64" cy="448" r="3.0"/><circle cx="394" cy="218" r="15.0"/></g></svg><svg class="st" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="sg1" gradientUnits="userSpaceOnUse" x1="64" y1="384" x2="394" y2="154"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd678"/></linearGradient></defs><g fill="url(#sg1)"><path d="M65.7,386.5L79.8,377.3L93.8,368.1L107.8,358.9L121.9,349.8L135.9,340.6L149.9,331.4L164.0,322.2L178.0,313.1L192.0,303.9L206.1,294.7L220.1,285.6L234.1,276.4L248.2,267.2L262.2,258.0L276.3,248.9L290.3,239.7L304.3,230.5L318.4,221.3L332.4,212.2L346.4,203.0L360.5,193.8L374.5,184.7L388.5,175.5L402.6,166.3L385.4,141.7L372.0,151.7L358.5,161.7L345.0,171.7L331.6,181.7L318.1,191.7L304.6,201.7L291.2,211.6L277.7,221.6L264.2,231.6L250.8,241.6L237.3,251.6L223.9,261.6L210.4,271.6L196.9,281.6L183.5,291.6L170.0,301.6L156.5,311.6L143.1,321.6L129.6,331.6L116.1,341.6L102.7,351.6L89.2,361.6L75.7,371.5L62.3,381.5Z"/><circle cx="64" cy="384" r="3.0"/><circle cx="394" cy="154" r="15.0"/></g></svg><svg class="st" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="sg2" gradientUnits="userSpaceOnUse" x1="64" y1="320" x2="394" y2="90"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd678"/></linearGradient></defs><g fill="url(#sg2)"><path d="M65.7,322.5L79.8,313.3L93.8,304.1L107.8,294.9L121.9,285.8L135.9,276.6L149.9,267.4L164.0,258.2L178.0,249.1L192.0,239.9L206.1,230.7L220.1,221.6L234.1,212.4L248.2,203.2L262.2,194.0L276.3,184.9L290.3,175.7L304.3,166.5L318.4,157.3L332.4,148.2L346.4,139.0L360.5,129.8L374.5,120.7L388.5,111.5L402.6,102.3L385.4,77.7L372.0,87.7L358.5,97.7L345.0,107.7L331.6,117.7L318.1,127.7L304.6,137.7L291.2,147.6L277.7,157.6L264.2,167.6L250.8,177.6L237.3,187.6L223.9,197.6L210.4,207.6L196.9,217.6L183.5,227.6L170.0,237.6L156.5,247.6L143.1,257.6L129.6,267.6L116.1,277.6L102.7,287.6L89.2,297.6L75.7,307.5L62.3,317.5Z"/><circle cx="64" cy="320" r="3.0"/><circle cx="394" cy="90" r="15.0"/></g></svg></div><div class="nm">知行合一</div><div class="sub">三条腿 · 规则执行台</div><div class="hint">点击任意处跳过</div></div><div class="wrap">
-<header class="hero">
+  <header class="hero">
     <div class="hero-top">
       <div><div class="overline">三条腿 · 规则执行台</div><h1>知行合一</h1></div>
       <button id="btnRefreshAll" class="sm pri">刷新数据</button>
@@ -265,33 +241,34 @@ details.fold table{margin-top:6px}
     <div class="chips"><span class="chip c1">① 588000 科创50</span><span class="chip c2">② 588170 科创半导体</span><span class="chip c3">③ 512890 红利低波</span><span class="chip warn" id="staleChip" style="display:none">⚠ 日线滞后</span></div>
     <div class="hero-meta sub"><span id="meta"></span><span id="nextAuto" class="sub"></span></div>
   </header>
-    <div id="banner" aria-live="polite"></div>
+  <div id="banner" aria-live="polite"></div>
+
+  <!-- ===== 总览 ===== -->
   <section id="s-ov" class="on">
-    <div class="card" id="ovMain"><div class="overline">现在该做什么</div><h2>三腿状态</h2><div id="flowLine" class="flowline"></div><div id="ovNow"></div><div class="barbtn" style="margin-top:6px"><button class="sm" onclick="copySnapshot()">复制判定快照</button><span class="sub">粘到对话里即可记入项目日志</span></div>
-<details class="fold" id="fRot"><summary>资金关系图 · 怎么看灯色</summary>
-<div id="rotBox"></div><div class="note">绿灯=门开或未破出场线（空仓四门全过 · 持仓未破出场线 / 做T门控开）· 红灯=门关或已破出场线（禁止动作 / 按出场信号执行）——空仓等信号、休眠都是常态，不是警报</div>
-</details>
-<textarea id="snapTxt" readonly style="display:none;width:100%;height:96px;margin-top:8px;font-size:16px" placeholder="快照文本（复制失败时在此显示，可框选复制）"></textarea></div>
+    <div class="card"><div class="overline">三标的轮动</div><h2>资金流向</h2><div id="rotBox"></div></div>
+    <div class="card"><div class="overline">现在该做什么</div><h2>三腿状态</h2><div id="ovNow"></div><div class="note">绿灯=门开或未破出场线（空仓四门全过 · 持仓未破出场线 / 做T门控开）· 红灯=门关或已破出场线（禁止动作 / 按出场信号执行）——空仓等信号、休眠都是常态，不是警报</div><div class="barbtn" style="margin-top:6px"><button class="sm" onclick="copySnapshot()">复制判定快照</button><span class="sub">粘到对话里即可记入项目日志</span></div>
+      <textarea id="snapTxt" readonly style="display:none;width:100%;height:96px;margin-top:8px;font-size:16px" placeholder="快照文本（复制失败时在此显示，可框选复制）"></textarea></div>
     <div class="card" id="ovCurve"></div>
   </section>
+
+  <!-- ===== 588000 主系统 ===== -->
   <section id="s-main">
    <div class="pagehead l1"><div><div class="overline">① 主系统 · 芯仓腿</div><h1>588000 科创50ETF</h1></div><div class="sub">四门全过才进 · 破MA20出</div></div>
    <div class="card verdict" id="mVerdict"></div>
    <div class="card" id="signalRadar"></div>
-<details class="fold" id="fMain"><summary>明细：四门 · 明日门槛 · 持仓 · 数据</summary>
-<div class="card" id="mGates"></div>
-<div class="card" id="mTmr"></div>
-<div class="card" id="mPos"></div>
-<div class="card soft" id="mData"></div>
-</details>
+    <div class="card" id="mGates"></div>
+    <div class="card" id="mTmr"></div>
+    <div class="card soft" id="mData"></div>
+    <div class="card" id="mPos"></div>
   </section>
+
+  <!-- ===== 588170 做T ===== -->
   <section id="s-t">
    <div class="pagehead l2"><div><div class="overline">② 做T腿 · 独立小引擎</div><h1>588170 科创半导体ETF</h1></div><div class="sub">门控开 · KDJ金叉买/死叉卖 · T+1</div></div>
    <div class="card verdict" id="tVerdict"></div>
-   <div class="card" id="tKdChart"></div>
-   <div class="card" id="tKdj"></div>
-<details class="fold" id="fT"><summary>明细：门控 · 执行时点表 · T仓 · 数据</summary>
-<div class="card" id="tGate"></div>
+    <div class="card" id="tGate"></div>
+    <div class="card" id="tKdj"></div>
+    <div class="card" id="tKdChart"></div>
     <div class="card soft">
       <h2>执行时点表（§9）</h2>
       <table class="w" style="margin-top:6px">
@@ -303,16 +280,16 @@ details.fold table{margin-top:6px}
       </table>
       <div class="note">只用限价单；错过15:00→次日09:30成交（隔夜风险）。回测入场bar分布：10:30 19笔 / 15:00 15笔 / 14:00 15笔 / 11:30 9笔。</div>
     </div>
-<div class="card" id="tPos"></div>
-<div class="card soft" id="tData"></div>
-</details>
+    <div class="card" id="tPos"></div>
+    <div class="card soft" id="tData"></div>
   </section>
+
+  <!-- ===== 512890 停泊 ===== -->
   <section id="s-park">
    <div class="pagehead l3"><div><div class="overline">③ 停泊腿 · 512890</div><h1>红利低波ETF</h1></div><div class="sub">无条件持有 · 信号日换仓</div></div>
    <div class="card verdict" id="pPos"></div>
-   <div class="card" id="pChart"></div>
-<details class="fold" id="fPark"><summary>明细：联动 · 停泊循环规则</summary>
-<div class="card" id="pLink"></div>
+    <div class="card" id="pLink"></div>
+    <div class="card" id="pChart"></div>
     <div class="card soft">
       <h2>停泊循环（唯一规则）</h2>
       <div class="flow" style="margin-top:8px">
@@ -324,10 +301,11 @@ details.fold table{margin-top:6px}
       </div>
       <div class="note">停泊候选依据：12-20 五方对比（159207/515180/515080/515450/512890），512890 综合第一（年化+10.5%、停泊窗均+1.92%、窗最差−3.19%）。515450 几乎打平但自身回撤更深、分红不稳定。</div>
     </div>
-</details>
   </section>
+
+  <!-- ===== 日志 ===== -->
   <section id="s-log">
-   <div class="pagehead"><div><div class="overline">记录</div><h1>日志 · 台账 · 规则</h1></div><div class="sub">成交后转录 · 台账同步 · 规则口径与自检</div></div>
+   <div class="pagehead "><div><div class="overline">记录</div><h1>交易日志</h1></div><div class="sub">成交后转录 · 季度只查合规</div></div>
    <div class="card">
       <div class="row c"><b>交易日志</b><select id="logBook" aria-label="选择日志册" style="width:auto"><option value="main">主系统</option><option value="t">做T腿</option></select></div>
       <div class="barbtn"><button id="lgMd">导出Markdown</button><span class="sub" id="lgMdTip"></span></div>
@@ -335,18 +313,19 @@ details.fold table{margin-top:6px}
       <details class="more"><summary>更多操作（危险）</summary><div class="barbtn" style="margin-top:6px"><button id="lgClr">清空本册</button><span class="sub">只清本机本册，台账不受影响</span></div></details>
       <textarea id="lgTxt" readonly style="display:none;width:100%;height:130px;margin-top:8px;font-size:16px"></textarea>
     </div>
-<details class="fold" id="fLedger"><summary>台账汇总 · 本机备份</summary>
-<div class="card" id="lgLedger"></div>
+    <div class="card" id="lgLedger"></div>
     <div class="card soft">
       <h2>本机备份</h2><div class="overline" style="margin-top:-4px">持仓/日志/行情缓存</div>
       <div class="note">全部数据存这台设备的浏览器；换机/清缓存前先导出（自动下载 JSON 并尝试复制到剪贴板）。只读版不提供导入——持仓由台账同步，日志不跨设备迁移。</div>
       <div class="barbtn" style="margin-top:8px"><button id="bkOut">导出备份</button><span class="sub" id="bkTip"></span></div>
       <textarea id="bkTxt" readonly style="display:none;width:100%;height:110px;margin-top:6px;font-size:16px"></textarea>
     </div>
-</details>
-   <div class="card" id="ruleBrief"><h2>规则 · 三句话版本</h2><div class="note" style="font-size:13.5px;line-height:1.75">① 每天只在 <b>14:50 看判定、14:55 一次性下单</b>，盘中禁手、错过不追。<br>② 588000 <b>四门全过才进</b>（站上 MA20 · MA20 走平向上 · ADX&gt;20 · PDI&gt;MDI），<b>破出场线全卖</b>并换入停泊腿 512890。<br>③ 做T腿只认 60分钟 KDJ 金叉买 / 死叉卖，T+1，限价单；一切以 14:50 实时读数为准。</div></div>
-<details class="fold" id="fRules"><summary>规则全文（口径、参数、流程、版本记录、自检）</summary>
-   <details class="card soft"><summary><b>版本与优化记录</b> <span class="sub">最新 v6.6（2027-01-01）· 点开看历史</span></summary><div class="sub" style="margin-top:6px">v6.6（2027-01-01，布局精简 · 规则零改动）：①总览把资金流向并入「三腿状态」——顶部一行资金去向（持有/破线/四门全过/等待）+ 三腿，资金关系图与灯色说明折叠，收益曲线压缩高度；②日志页与规则页合并为「记录」：日志在上，台账/备份折叠，规则改为「三句话版本」+ 全文折叠，底部导航 6 → 5；③主系统 / 做T / 停泊只留判定、信号雷达与图，四门明细、明日门槛、持仓、数据、执行时点表、循环规则折叠为一条「展开」；去掉卡片阴影与小标题、缩小头部。交易逻辑、参数、判定口径与自检项不变。v6.5（2026-12-31，精简）：按用户要求撤掉 v6.4 的今日节奏条、首次引导、「念一遍」与大字模式，只保留主系统页「信号雷达」（四门 ✓/✗ 与差距、明日同时过①②的收盘门槛、持仓时显示出场线距离）。交易逻辑、参数、判定口径与自检不变。v6.4（2026-12-31，体验强化，已于 v6.5 撤回）：曾加入节奏条/雷达/引导/朗读/大字五项展示层功能。v6.3（2026-12-31，开场动画）：打开页面先显示红底开场——三笔从左到右依次“画出”并浮现「知行合一」，约 1.5 秒后淡出，点击任意处可跳过；同一会话只显示一次，系统开启“减少动态效果”时不显示；不影响任何交易逻辑与自检。v6.2（2026-12-31）：图标链接加版本参数（?v=6.2），避免 iOS 重加桌面图标时沿用旧缓存；其余与 v6.1 完全相同。v6.1（2026-12-31，更名）：应用名由「聚宝盆」改为「知行合一」（桌面标签、页面标题、大标题与备份文件名同步），图标、交易逻辑、数据、文案与自检均保持 v6.0 原样。v6.0（2026-12-31，图标更新）：应用图标更换为「三笔腾起」——同花顺式亮红渐变底，三条由细到粗的平行线（每条线细端白、粗端金），三条线=三条腿、越涨越金；仅换图标与本条记录，交易逻辑、数据、文案与自检均保持 v5.9 原样。v5.9（2026-12-31，部署加固）：应用图标改为与网页同仓托管（/icons/ 相对路径，随网站一起发布），不再依赖外部临时链接——链接过期会让重加桌面图标时失效；页面加「禁止搜索引擎收录」标记与 robots.txt，台账不被搜索抓取；随 GitHub Pages 固定网址上线，以后版本由 AI 直接推送到仓库。所有交易逻辑、参数、文案与自检保持 v5.8 原样。v5.8（2026-12-31，吸收豆包 v5.7 审计版）：v5.7 由豆包基于 v5.6 修改，逐条核实（「盘中 60 分钟数据含未收盘 bar 污染 K/D」经交易时段实测为真）并通过三套自检后吸收；v5.8 在其基础上去掉新增的备份恢复粘贴框（遵守「不设手动输入接口」约束：日志不跨设备迁移、恢复走台账同步），图标换回托管链接（iOS 不认内嵌 data 图标），其余功能、文案与自检保持 v5.7 原样。v5.7（2026-12-31，信号与执行可靠性审计优化）：①修复60分钟未收盘bar污染K/D——实测盘中拉腾讯/新浪m60，最后一根为尚未收盘的bar（如13:20已出现14:00标签bar），旧版直接计入KDJ与金叉死叉；现统一只采信「收盘满20秒已封盘」的bar并排序去重，旧缓存残留的未收盘bar也会自动清洗；②60分钟自动刷新槽位延后至10:31/11:31/14:01（对应10:30/11:30/14:00收盘bar），若数据源尚未发布该bar收盘价，5分钟窗口内自动补试而不提前记为完成；15:06日线若尚未更新今日收盘同样自动补试；③交叉预判按0.001元最小报价给出严格触发价——修正旧版把K'&gt;D'写成「收≥临界价」（相等实为打平）的问题，区分严格金叉价、死叉价与打平价；K=D打平不再误报为「K&gt;D维持」，如实显示琥珀色打平并按规则卡提示「打平即卖」；④总览三腿灯色与出场判定统一——原持仓时只要收盘在MA20上就给绿灯，忽略棘轮线高于MA20时已破出场线的情况；现由统一mainState驱动，破出场线即红灯+「破线·14:55卖」，总览副标直接显示出场线价位与浮盈；⑤「拉实时价判定」升级为今日四门实时预估（利用qt最高/最低价构造今日临时bar估算MA20/ADX/PDI/MDI，14:50槽位自动拉取一次），并显示持仓实时出场参考；做T实时价给出含最低佣金的预估费用金额；⑥修复收益卡旁「累计/当日金额」用Math.abs吞掉负号的问题；⑦新增备份日志合并恢复（v5.8 已移除），导出Markdown优先剪贴板并给明确反馈，同日相同判定防重复记录；⑧门控开关文案统一为「四门全过开/任一不满足关」，门控KDJ注明「已收盘bar」，图标内联防外链过期（v5.8 换回托管链接），自检由29项扩至39项。所有交易参数、入场/出场/停泊规则均保持冻结不变。v5.6（2026-12-31，APP 化 · 更名「聚宝盆」）：应用名改为「聚宝盆」（标题缩短为名字本身、页面大标题、备份文件名同步；桌面标签不再被截断）；正式 APP 图标取方案 C「金盆三线腾起」（三条线 = 三条腿，背景为聚宝金盆），apple-touch-icon 180 与 PNG 192 托管于下载链接；加到手机主屏幕即为全屏 APP（standalone 自 v5.0 起支持），不改任何交易逻辑。v5.5（2026-12-30，交互实测后的缺陷修复与优化）：①修复快捷键失效——导出Markdown/备份后焦点留在只读文本框，导致 1–6 切页全部失灵；现导出后主动 blur，且只读文本框不再拦截快捷键；②日线滞后改为逐标的判定——原来只取三个标的里最新的日期，某个标的落后一天也不报警；现在直接点名是哪个标的落后几天；③本机存储拆分——行情缓存（3×320根日线+160根60分钟，约45KB）从每次渲染都重写的热键里独立出去，改为只在行情变化时写一次，渲染耗时中 JSON 序列化开销归零（save 0.53ms→0.00ms）；④日志列表重绘时保留展开状态，刷新后正在看的那条不会自己收起；⑤复制判定快照失败时，文本落到常驻文本框，不再被下一次渲染的提示覆盖；⑥刷新60分钟K成功给出提示；⑦刷新按钮防重复点击（刷新中禁用）；⑧清理 v4.1 遗留的 chk 状态键。v5.4（2026-12-30，缺陷修复与自检加强）：①统一60分钟时间戳格式——内嵌为「YYYY-MM-DD HH:MM:SS」、腾讯mkline刷新回来为12位数字，两种写法混排导致K/D表格与坐标轴标签宽度忽长忽短；现统一归一化为「YYYY-MM-DD HH:MM」，并兼容8/12/14位数字写法；②修正下一根交叉预判的RSV窗口——旧代码 slice(N-6,N-1) 漏掉最新一根，已改为「最近5根已知bar+新bar」，与 kdj633 同口径，并加零波动防护；③数据合并改为「更新者优先」（比较最后一根bar日期），避免本机旧缓存盖掉更新的内嵌数据；④买入份数统一走含佣金的整百份计算（主系统与做T腿同一函数），不再出现预算临界超支；⑤自检 17 项→29 项：新增明日门槛精确解、门①②边界、交叉阈值恒等式、RSV窗口与时间戳归一化校验；⑥台账/日志文本统一转义、删除改按钮、总览三腿行与轮动图节点补键盘可达；⑦收益曲线基线口径说明改为「基线=建档日收盘」；⑧新增打印样式（六页全量、隐藏导航与按钮，可直接出纸质规则卡）；⑨头部补60分钟新鲜度（当年省略年份，跨年显示全称）、图表除零保护、theme-color 暗色变体。v5.2–5.3（2026-12-30，扩展自检与代码审计整合）：修正明日①门槛为精确解 S19/19（原 (20/19)× 偏高 5.26%，candGate 同步）、tmrThresholds/candGate 守卫、kdj 空数组、棘轮 NaN、crossFc 窗口改为 KDJ(6) 口径；刷新链路健壮化（部分标的失败不抛错、提示不被渲染覆盖、自动刷新 5 分钟窗口+回前台补跑+失败两次即止、异步异常兜底、取消会误杀隔夜行情的 2% 校验）；远程字段转义、实时价解析失败保护、load() 结构归一化、空数组过滤、reduced-motion 折线修复；台账种子只种一次+补入去重；清理死代码；规则页公式同步；a11y（readonly/aria-live/最小点击高度）；「复制判定快照」按钮回归三腿状态卡。v5.1（2026-12-30，视觉审查整合）：桌面端总览「资金流向｜三腿状态」并排、停泊页与规则页改双栏瀑布消灭半边空洞；段头/标题平衡换行并缩短 meta 消孤字；SVG 全局文字衬底防压线、图表小字≥10px、成交标记改回 ▲买/▼卖；台账买卖统一红买绿卖、门控关提示改琥珀；日志页「清空本册」降级折叠；规则页两张长卡默认折叠；做T门控③行显示“x vs 20”。v5.0（2026-12-30，大升级）：①盘中自动刷新——交易日 10:30/11:30/14:00 自动刷 60分钟K、14:50/15:06 自动刷日线，头部显示下次刷新时点，只在有变化或失败时提示；②收益曲线（%模式）加「同期 588000 持有不动」灰色虚线对比并标注期末值；③四门明细加近 40 日通过数热度条（4绿/3蓝/2黄/≤1灰，悬停看日期）；④指标计算按数组引用缓存，刷新后自动失效；健壮性：miniChart 空数据保护；⑤可访问性：尊重系统“减少动态效果”、键盘焦点可见、theme-color 与图标；⑥清理死代码（确认点/粘贴解析/日志导入解析）；⑦规则页加「数据口径与来源」「常见问题」。v4.3（2026-12-30）：撤掉 v4.2 的做T腿大面板；在资金流向关系图里加第三个节点「做T腿 588170」（下排居中，虚线连上排两节点、标“独立小账户 · 资金不互通”，状态只显示门控/K-D：门控关·不买 / 门控开·等金叉 / 门控开·已金叉 / 持仓中·看死叉），上排两节点、箭头、图例位置不变；图例加「做T腿（独立）」。v4.2（2026-12-30）：总览「资金流向」卡下方新增「② 做T腿 588170」区域——日线四门门控胶囊、60分钟 K/D 与交叉状态、下一根金叉/死叉预判价、K/D 小走势、结论行（门控关→金叉也不买），可一键去做T页；不改动上方两节点图，不显示资金与仓位。v4.1（2026-12-30）：按用户要求删除「今日流程」模块；删除全部手动输入接口——读数覆盖/粘贴读数/手输现价/手输K·D判定/三条腿持仓与资金参数/日K与60分钟K粘贴补数据/日志录入与文件导入/备份导入。页面改为只读+自动取数：持仓与日志只来自内嵌台账（自动同步），行情靠「刷新数据/拉实时价/刷新60分钟K」。导出备份/导出Markdown/清空本册保留。v4.0（2026-12-30）：「今日确认点」卡删除，改为「今日流程」六步清单（09:30开盘读数→10:30做T决策→后续bar→14:50主系统读数→14:55执行→15:00复盘，每步可打卡、可跳页）；做T页加「下一根交叉预判」——给出金叉/死叉的收盘价门槛，并明示门控关则金叉也不买；停泊页加 512890 走势图（含 12-21 买入标记）。v3.9（2026-12-30）：主系统图上标出 588000 成交（▲买/▼卖，取台账）；做T页新增「60分钟 K/D 走势」图（金叉/死叉点 + 588170 成交标记）；收益曲线加统计条（近5日 / 累计盈亏最大回撤 / 同期 588000、512890 持有不动对比）；日线落后时头部显示「⚠ 日线滞后」标签；主系统卡加「粘贴同花顺读数→解析填入」ADX/PDI/MDI 覆盖。v3.8（2026-12-30）：总览做T行只留状态不显示T仓股数；主系统判定卡加「手输现价→按此价判定」（与拉实时价同口径，实时价被跨域拦截时用）；确认点卡加「复制判定快照」（一行文字：四门读数/判定/门控/K-D/持仓/打卡/台账累计，粘到对话即可入账）；每日汇总表加累计收益率列。v3.7（2026-12-30）：收益曲线加「% / 元」切换，默认 %——累计收益率=自 12-09 基线起每日「两账户合计」当日收益率连乘（时间加权），首日建档日 3.35% 按 App 显示值属基线前不计入，与累计总盈亏同口径；折线与柱同时切为 %，元数值在旁标注。v3.6（2026-12-30）：接入《交易日志.xlsx》——总览新增收益曲线卡（累计总盈亏折线+当日盈亏柱，标最高/最低/最新），日志页新增只读台账卡（成交记录+每日汇总，可一键补入本机日志/按台账同步持仓）；台账由 scripts/build_santai_ledger.py 注入，持仓按台账自动同步，本机日志为空时用台账种子。v3.5（2026-12-30）：资金流向图按用户要求只画主系统两腿——停泊⇄芯仓双向流，箭头上写条件（四门全过→ / ←破线出场），当前方向实线+光点、另一方向虚线；去掉做T腿的节点、资金与仓位显示。v3.4（2026-12-30）：总览资金流向图重画——三节点加状态灯与状态文字（持有中/空仓/门控开关）、箭头标流向（蓝=流向芯仓、绿=回流停泊、黄=做T腿）、做T自环移到框左侧不再压框、面板底色+图例。v3.3（2026-12-30）：确认点可打卡（当天有效、次日清零、显示 n/5）；确认点卡只在状态变化时重绘，倒计时每秒只改文字；桌面快捷键 1–6 切页；头部三标签并为一行。v3.2（2026-12-30）：排版美化第二轮——每页加页头（①②③腿色标+一句话规则）、判定卡顶栏强调、数据/维护类次要卡片弱化、底部导航加图标、三腿状态按腿着色、动作框加重。v3.1（2026-12-30）：①内嵌数据刷新至12-30收盘（60分钟至12-30 15:00），锚点同步；②总览新增「今日确认点」卡——10:28/11:28/13:58/14:50/14:55 五个时点按本机时间实时倒计时，进行中高亮、已过淡化、非交易日自动跳到下一交易日；③导入升级——「持仓明细」另存CSV可按代码自动填三条腿持仓（取最新日期）；④默认持仓对齐实盘台账（停泊24,500股@1.227，做T本金6,900）；⑤视觉重做——新配色/卡片/按钮/表单、头部信息卡、≥760px双列布局、减少动态效果适配。v3.0（三轮自优化）：①数据完整性——盘中刷新只采信到最近完整交易日的bar（今日未收盘bar过滤，15:00后刷新才补全），数据落后警示改按"最近完整交易日"比较、盘中不再整天提示刷新，绿灯副标写明"14:55卖512890换588000"；②清理——删除时间轴遗留死代码4块，绿灯图例补持有态含义，轮动图四门全过日"光点加速+加密"并写明换仓动作；③回归——六页切换零报错/灯语/光点/金额全检，倒计时nowrap。v2.9：灯语回归严格门控——绿灯=门开可进(四门4/4或做T门控开)，红灯=门关禁入(等信号/休眠是常态非警报)，去掉黄色态。v2.8：停泊行去灯（其常态=不动，无需状态灯；换仓信号由主系统行黄灯覆盖）。v2.7：灯语重定义——绿=按计划正常(空仓等信号/停泊不动/做T休眠)，黄=有动作待执行(四门武装/T仓持有/换仓信号)，红=异常(持有却破MA20)；黄灯呼吸绿静红静。v2.6：总览三腿状态行各加门控红绿灯。v2.5：移除每日流程时间轴卡；澄清做T门控口径——基于588170自身日线四门的虚拟“芯仓态”（与588000无关），门控卡标题/注释/规则页/轮动图例四处同步写明。v2.4：总览新增三标的轮动图（停泊⇄芯仓资金流向光点动画：空仓正向待命/持有反向回流；做T门控线+自环随状态点亮；当前时段节点脉冲；点节点直达）+页面切换丝滑过渡+左右滑动切页手势+mini图逐笔画出+数字等宽。v2.2：信息架构重构——总览合并为三行大字"现在该做什么"（按盘中时段自动高亮当前腿），各页判定/门控置顶、数据与持仓卡沉底，停泊页极简化（状态+联动+维护折叠），nav纯文字，实时价按钮并入判定卡。v2.1：移除全部金额显示（资产合计/市值/浮盈金额/定额本金入折叠），只留价格·股数·百分比。v2.0：总览时间轴（七步打勾）+实时价直进判定链+mini走势图+做T时段条。v1.5：全称标注+色签+数据落后警示+bar倒计时+判定一键写日志。v1.4：60分钟K自动刷新（腾讯mkline→JSONP→新浪兜底）。v1.3：刷新JSONP降级通道（绕开CORS拦截）。v1.2：EMBED加载顺序与手输判定分支修正。v1.1：MDI方向比较与ADX种子口径修复（引擎与Python逐位一致）。</div></details><div class="card soft"><h2>自检</h2><div class="sub" id="selfTest">…</div><div class="note">内嵌数据上的引擎逐位复算（Wilder DMIW / ATRW / KDJ(6,3,3)），与项目回测引擎同口径；并校验明日门槛精确解（①C&gt;S19/19、②使明日MA20=两天前MA20）、交叉阈值恒等式（RSV=3D−2K ⇒ K′=D′）、RSV窗口口径与60分钟时间戳归一化。</div></div>
+  </section>
+
+  <!-- ===== 规则 ===== -->
+  <section id="s-rules">
+   <div class="pagehead "><div><div class="overline">参考</div><h1>规则与口径</h1></div><div class="sub">规则卡 v3.0 · 操作卡§9 · 自检</div></div>
+   <details class="card soft"><summary><b>版本与优化记录</b> <span class="sub">最新 v6.5（2026-12-31）· 点开看历史</span></summary><div class="sub" style="margin-top:6px">v6.5（2026-12-31，精简）：按用户要求撤掉 v6.4 的今日节奏条、首次引导、「念一遍」与大字模式，只保留主系统页「信号雷达」（四门 ✓/✗ 与差距、明日同时过①②的收盘门槛、持仓时显示出场线距离）。交易逻辑、参数、判定口径与自检不变。v6.4（2026-12-31，体验强化，已于 v6.5 撤回）：曾加入节奏条/雷达/引导/朗读/大字五项展示层功能。v6.3（2026-12-31，开场动画）：打开页面先显示红底开场——三笔从左到右依次“画出”并浮现「知行合一」，约 1.5 秒后淡出，点击任意处可跳过；同一会话只显示一次，系统开启“减少动态效果”时不显示；不影响任何交易逻辑与自检。v6.2（2026-12-31）：图标链接加版本参数（?v=6.2），避免 iOS 重加桌面图标时沿用旧缓存；其余与 v6.1 完全相同。v6.1（2026-12-31，更名）：应用名由「聚宝盆」改为「知行合一」（桌面标签、页面标题、大标题与备份文件名同步），图标、交易逻辑、数据、文案与自检均保持 v6.0 原样。v6.0（2026-12-31，图标更新）：应用图标更换为「三笔腾起」——同花顺式亮红渐变底，三条由细到粗的平行线（每条线细端白、粗端金），三条线=三条腿、越涨越金；仅换图标与本条记录，交易逻辑、数据、文案与自检均保持 v5.9 原样。v5.9（2026-12-31，部署加固）：应用图标改为与网页同仓托管（/icons/ 相对路径，随网站一起发布），不再依赖外部临时链接——链接过期会让重加桌面图标时失效；页面加「禁止搜索引擎收录」标记与 robots.txt，台账不被搜索抓取；随 GitHub Pages 固定网址上线，以后版本由 AI 直接推送到仓库。所有交易逻辑、参数、文案与自检保持 v5.8 原样。v5.8（2026-12-31，吸收豆包 v5.7 审计版）：v5.7 由豆包基于 v5.6 修改，逐条核实（「盘中 60 分钟数据含未收盘 bar 污染 K/D」经交易时段实测为真）并通过三套自检后吸收；v5.8 在其基础上去掉新增的备份恢复粘贴框（遵守「不设手动输入接口」约束：日志不跨设备迁移、恢复走台账同步），图标换回托管链接（iOS 不认内嵌 data 图标），其余功能、文案与自检保持 v5.7 原样。v5.7（2026-12-31，信号与执行可靠性审计优化）：①修复60分钟未收盘bar污染K/D——实测盘中拉腾讯/新浪m60，最后一根为尚未收盘的bar（如13:20已出现14:00标签bar），旧版直接计入KDJ与金叉死叉；现统一只采信「收盘满20秒已封盘」的bar并排序去重，旧缓存残留的未收盘bar也会自动清洗；②60分钟自动刷新槽位延后至10:31/11:31/14:01（对应10:30/11:30/14:00收盘bar），若数据源尚未发布该bar收盘价，5分钟窗口内自动补试而不提前记为完成；15:06日线若尚未更新今日收盘同样自动补试；③交叉预判按0.001元最小报价给出严格触发价——修正旧版把K'&gt;D'写成「收≥临界价」（相等实为打平）的问题，区分严格金叉价、死叉价与打平价；K=D打平不再误报为「K&gt;D维持」，如实显示琥珀色打平并按规则卡提示「打平即卖」；④总览三腿灯色与出场判定统一——原持仓时只要收盘在MA20上就给绿灯，忽略棘轮线高于MA20时已破出场线的情况；现由统一mainState驱动，破出场线即红灯+「破线·14:55卖」，总览副标直接显示出场线价位与浮盈；⑤「拉实时价判定」升级为今日四门实时预估（利用qt最高/最低价构造今日临时bar估算MA20/ADX/PDI/MDI，14:50槽位自动拉取一次），并显示持仓实时出场参考；做T实时价给出含最低佣金的预估费用金额；⑥修复收益卡旁「累计/当日金额」用Math.abs吞掉负号的问题；⑦新增备份日志合并恢复（v5.8 已移除），导出Markdown优先剪贴板并给明确反馈，同日相同判定防重复记录；⑧门控开关文案统一为「四门全过开/任一不满足关」，门控KDJ注明「已收盘bar」，图标内联防外链过期（v5.8 换回托管链接），自检由29项扩至39项。所有交易参数、入场/出场/停泊规则均保持冻结不变。v5.6（2026-12-31，APP 化 · 更名「聚宝盆」）：应用名改为「聚宝盆」（标题缩短为名字本身、页面大标题、备份文件名同步；桌面标签不再被截断）；正式 APP 图标取方案 C「金盆三线腾起」（三条线 = 三条腿，背景为聚宝金盆），apple-touch-icon 180 与 PNG 192 托管于下载链接；加到手机主屏幕即为全屏 APP（standalone 自 v5.0 起支持），不改任何交易逻辑。v5.5（2026-12-30，交互实测后的缺陷修复与优化）：①修复快捷键失效——导出Markdown/备份后焦点留在只读文本框，导致 1–6 切页全部失灵；现导出后主动 blur，且只读文本框不再拦截快捷键；②日线滞后改为逐标的判定——原来只取三个标的里最新的日期，某个标的落后一天也不报警；现在直接点名是哪个标的落后几天；③本机存储拆分——行情缓存（3×320根日线+160根60分钟，约45KB）从每次渲染都重写的热键里独立出去，改为只在行情变化时写一次，渲染耗时中 JSON 序列化开销归零（save 0.53ms→0.00ms）；④日志列表重绘时保留展开状态，刷新后正在看的那条不会自己收起；⑤复制判定快照失败时，文本落到常驻文本框，不再被下一次渲染的提示覆盖；⑥刷新60分钟K成功给出提示；⑦刷新按钮防重复点击（刷新中禁用）；⑧清理 v4.1 遗留的 chk 状态键。v5.4（2026-12-30，缺陷修复与自检加强）：①统一60分钟时间戳格式——内嵌为「YYYY-MM-DD HH:MM:SS」、腾讯mkline刷新回来为12位数字，两种写法混排导致K/D表格与坐标轴标签宽度忽长忽短；现统一归一化为「YYYY-MM-DD HH:MM」，并兼容8/12/14位数字写法；②修正下一根交叉预判的RSV窗口——旧代码 slice(N-6,N-1) 漏掉最新一根，已改为「最近5根已知bar+新bar」，与 kdj633 同口径，并加零波动防护；③数据合并改为「更新者优先」（比较最后一根bar日期），避免本机旧缓存盖掉更新的内嵌数据；④买入份数统一走含佣金的整百份计算（主系统与做T腿同一函数），不再出现预算临界超支；⑤自检 17 项→29 项：新增明日门槛精确解、门①②边界、交叉阈值恒等式、RSV窗口与时间戳归一化校验；⑥台账/日志文本统一转义、删除改按钮、总览三腿行与轮动图节点补键盘可达；⑦收益曲线基线口径说明改为「基线=建档日收盘」；⑧新增打印样式（六页全量、隐藏导航与按钮，可直接出纸质规则卡）；⑨头部补60分钟新鲜度（当年省略年份，跨年显示全称）、图表除零保护、theme-color 暗色变体。v5.2–5.3（2026-12-30，扩展自检与代码审计整合）：修正明日①门槛为精确解 S19/19（原 (20/19)× 偏高 5.26%，candGate 同步）、tmrThresholds/candGate 守卫、kdj 空数组、棘轮 NaN、crossFc 窗口改为 KDJ(6) 口径；刷新链路健壮化（部分标的失败不抛错、提示不被渲染覆盖、自动刷新 5 分钟窗口+回前台补跑+失败两次即止、异步异常兜底、取消会误杀隔夜行情的 2% 校验）；远程字段转义、实时价解析失败保护、load() 结构归一化、空数组过滤、reduced-motion 折线修复；台账种子只种一次+补入去重；清理死代码；规则页公式同步；a11y（readonly/aria-live/最小点击高度）；「复制判定快照」按钮回归三腿状态卡。v5.1（2026-12-30，视觉审查整合）：桌面端总览「资金流向｜三腿状态」并排、停泊页与规则页改双栏瀑布消灭半边空洞；段头/标题平衡换行并缩短 meta 消孤字；SVG 全局文字衬底防压线、图表小字≥10px、成交标记改回 ▲买/▼卖；台账买卖统一红买绿卖、门控关提示改琥珀；日志页「清空本册」降级折叠；规则页两张长卡默认折叠；做T门控③行显示“x vs 20”。v5.0（2026-12-30，大升级）：①盘中自动刷新——交易日 10:30/11:30/14:00 自动刷 60分钟K、14:50/15:06 自动刷日线，头部显示下次刷新时点，只在有变化或失败时提示；②收益曲线（%模式）加「同期 588000 持有不动」灰色虚线对比并标注期末值；③四门明细加近 40 日通过数热度条（4绿/3蓝/2黄/≤1灰，悬停看日期）；④指标计算按数组引用缓存，刷新后自动失效；健壮性：miniChart 空数据保护；⑤可访问性：尊重系统“减少动态效果”、键盘焦点可见、theme-color 与图标；⑥清理死代码（确认点/粘贴解析/日志导入解析）；⑦规则页加「数据口径与来源」「常见问题」。v4.3（2026-12-30）：撤掉 v4.2 的做T腿大面板；在资金流向关系图里加第三个节点「做T腿 588170」（下排居中，虚线连上排两节点、标“独立小账户 · 资金不互通”，状态只显示门控/K-D：门控关·不买 / 门控开·等金叉 / 门控开·已金叉 / 持仓中·看死叉），上排两节点、箭头、图例位置不变；图例加「做T腿（独立）」。v4.2（2026-12-30）：总览「资金流向」卡下方新增「② 做T腿 588170」区域——日线四门门控胶囊、60分钟 K/D 与交叉状态、下一根金叉/死叉预判价、K/D 小走势、结论行（门控关→金叉也不买），可一键去做T页；不改动上方两节点图，不显示资金与仓位。v4.1（2026-12-30）：按用户要求删除「今日流程」模块；删除全部手动输入接口——读数覆盖/粘贴读数/手输现价/手输K·D判定/三条腿持仓与资金参数/日K与60分钟K粘贴补数据/日志录入与文件导入/备份导入。页面改为只读+自动取数：持仓与日志只来自内嵌台账（自动同步），行情靠「刷新数据/拉实时价/刷新60分钟K」。导出备份/导出Markdown/清空本册保留。v4.0（2026-12-30）：「今日确认点」卡删除，改为「今日流程」六步清单（09:30开盘读数→10:30做T决策→后续bar→14:50主系统读数→14:55执行→15:00复盘，每步可打卡、可跳页）；做T页加「下一根交叉预判」——给出金叉/死叉的收盘价门槛，并明示门控关则金叉也不买；停泊页加 512890 走势图（含 12-21 买入标记）。v3.9（2026-12-30）：主系统图上标出 588000 成交（▲买/▼卖，取台账）；做T页新增「60分钟 K/D 走势」图（金叉/死叉点 + 588170 成交标记）；收益曲线加统计条（近5日 / 累计盈亏最大回撤 / 同期 588000、512890 持有不动对比）；日线落后时头部显示「⚠ 日线滞后」标签；主系统卡加「粘贴同花顺读数→解析填入」ADX/PDI/MDI 覆盖。v3.8（2026-12-30）：总览做T行只留状态不显示T仓股数；主系统判定卡加「手输现价→按此价判定」（与拉实时价同口径，实时价被跨域拦截时用）；确认点卡加「复制判定快照」（一行文字：四门读数/判定/门控/K-D/持仓/打卡/台账累计，粘到对话即可入账）；每日汇总表加累计收益率列。v3.7（2026-12-30）：收益曲线加「% / 元」切换，默认 %——累计收益率=自 12-09 基线起每日「两账户合计」当日收益率连乘（时间加权），首日建档日 3.35% 按 App 显示值属基线前不计入，与累计总盈亏同口径；折线与柱同时切为 %，元数值在旁标注。v3.6（2026-12-30）：接入《交易日志.xlsx》——总览新增收益曲线卡（累计总盈亏折线+当日盈亏柱，标最高/最低/最新），日志页新增只读台账卡（成交记录+每日汇总，可一键补入本机日志/按台账同步持仓）；台账由 scripts/build_santai_ledger.py 注入，持仓按台账自动同步，本机日志为空时用台账种子。v3.5（2026-12-30）：资金流向图按用户要求只画主系统两腿——停泊⇄芯仓双向流，箭头上写条件（四门全过→ / ←破线出场），当前方向实线+光点、另一方向虚线；去掉做T腿的节点、资金与仓位显示。v3.4（2026-12-30）：总览资金流向图重画——三节点加状态灯与状态文字（持有中/空仓/门控开关）、箭头标流向（蓝=流向芯仓、绿=回流停泊、黄=做T腿）、做T自环移到框左侧不再压框、面板底色+图例。v3.3（2026-12-30）：确认点可打卡（当天有效、次日清零、显示 n/5）；确认点卡只在状态变化时重绘，倒计时每秒只改文字；桌面快捷键 1–6 切页；头部三标签并为一行。v3.2（2026-12-30）：排版美化第二轮——每页加页头（①②③腿色标+一句话规则）、判定卡顶栏强调、数据/维护类次要卡片弱化、底部导航加图标、三腿状态按腿着色、动作框加重。v3.1（2026-12-30）：①内嵌数据刷新至12-30收盘（60分钟至12-30 15:00），锚点同步；②总览新增「今日确认点」卡——10:28/11:28/13:58/14:50/14:55 五个时点按本机时间实时倒计时，进行中高亮、已过淡化、非交易日自动跳到下一交易日；③导入升级——「持仓明细」另存CSV可按代码自动填三条腿持仓（取最新日期）；④默认持仓对齐实盘台账（停泊24,500股@1.227，做T本金6,900）；⑤视觉重做——新配色/卡片/按钮/表单、头部信息卡、≥760px双列布局、减少动态效果适配。v3.0（三轮自优化）：①数据完整性——盘中刷新只采信到最近完整交易日的bar（今日未收盘bar过滤，15:00后刷新才补全），数据落后警示改按"最近完整交易日"比较、盘中不再整天提示刷新，绿灯副标写明"14:55卖512890换588000"；②清理——删除时间轴遗留死代码4块，绿灯图例补持有态含义，轮动图四门全过日"光点加速+加密"并写明换仓动作；③回归——六页切换零报错/灯语/光点/金额全检，倒计时nowrap。v2.9：灯语回归严格门控——绿灯=门开可进(四门4/4或做T门控开)，红灯=门关禁入(等信号/休眠是常态非警报)，去掉黄色态。v2.8：停泊行去灯（其常态=不动，无需状态灯；换仓信号由主系统行黄灯覆盖）。v2.7：灯语重定义——绿=按计划正常(空仓等信号/停泊不动/做T休眠)，黄=有动作待执行(四门武装/T仓持有/换仓信号)，红=异常(持有却破MA20)；黄灯呼吸绿静红静。v2.6：总览三腿状态行各加门控红绿灯。v2.5：移除每日流程时间轴卡；澄清做T门控口径——基于588170自身日线四门的虚拟“芯仓态”（与588000无关），门控卡标题/注释/规则页/轮动图例四处同步写明。v2.4：总览新增三标的轮动图（停泊⇄芯仓资金流向光点动画：空仓正向待命/持有反向回流；做T门控线+自环随状态点亮；当前时段节点脉冲；点节点直达）+页面切换丝滑过渡+左右滑动切页手势+mini图逐笔画出+数字等宽。v2.2：信息架构重构——总览合并为三行大字"现在该做什么"（按盘中时段自动高亮当前腿），各页判定/门控置顶、数据与持仓卡沉底，停泊页极简化（状态+联动+维护折叠），nav纯文字，实时价按钮并入判定卡。v2.1：移除全部金额显示（资产合计/市值/浮盈金额/定额本金入折叠），只留价格·股数·百分比。v2.0：总览时间轴（七步打勾）+实时价直进判定链+mini走势图+做T时段条。v1.5：全称标注+色签+数据落后警示+bar倒计时+判定一键写日志。v1.4：60分钟K自动刷新（腾讯mkline→JSONP→新浪兜底）。v1.3：刷新JSONP降级通道（绕开CORS拦截）。v1.2：EMBED加载顺序与手输判定分支修正。v1.1：MDI方向比较与ADX种子口径修复（引擎与Python逐位一致）。</div></details><div class="card soft"><h2>自检</h2><div class="sub" id="selfTest">…</div><div class="note">内嵌数据上的引擎逐位复算（Wilder DMIW / ATRW / KDJ(6,3,3)），与项目回测引擎同口径；并校验明日门槛精确解（①C&gt;S19/19、②使明日MA20=两天前MA20）、交叉阈值恒等式（RSV=3D−2K ⇒ K′=D′）、RSV窗口口径与60分钟时间戳归一化。</div></div>
     <div class="card">
       <h2>腿一 · 588000 主轮动</h2>
       <div class="kv" style="margin-top:6px">
@@ -428,14 +407,16 @@ details.fold table{margin-top:6px}
         <li>本工具是规则的计算器，不构成投资建议；一切以14:50实时读数与规则卡为准。</li>
       </ul>
     </details>
-</details>
-  </section>
+   </section>
+</div>
+
 <nav>
   <button data-s="s-ov" class="on"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>总览</button>
   <button data-s="s-main"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M17 3v18"/><rect x="4" y="7" width="6" height="10" rx="1"/><rect x="14" y="5" width="6" height="10" rx="1"/></svg>主系统</button>
   <button data-s="s-t"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>做T</button>
   <button data-s="s-park"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M5 12H3a9 9 0 0 0 18 0h-2"/></svg>停泊</button>
-  <button data-s="s-log"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>记录</button>
+  <button data-s="s-log"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>日志</button>
+  <button data-s="s-rules"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M20 17v4H6.5"/></svg>规则</button>
 </nav>
 
 <script>window.LEDGER={"asof":"2026-12-31","source":"三腿交易台_交易日志台账.xlsx","daily":[{"d":"2026-12-08","zt":1005.8,"pa":null,"sum":1005.8,"cum":189.6,"r":0.0335,"cumR":0.0,"ev":"首次建档（仅中泰）"},{"d":"2026-12-09","zt":321.0,"pa":null,"sum":321.0,"cum":510.6,"r":0.0104,"cumR":0.0104,"ev":"中泰无成交；持仓代码确认为588000"},{"d":"2026-12-10","zt":149.8,"pa":null,"sum":149.8,"cum":660.4,"r":0.0048,"cumR":0.01525,"ev":"中泰无成交；盘中冲高1.565回落"},{"d":"2026-12-11","zt":-920.2,"pa":null,"sum":-920.2,"cum":-259.8,"r":-0.0293,"cumR":-0.014497,"ev":"中泰无成交"},{"d":"2026-12-14","zt":-342.4,"pa":-5.0,"sum":-347.4,"cum":-607.2,"r":null,"cumR":-0.014497,"ev":"平安账户纳入并建仓科创半导体ETF"},{"d":"2026-12-15","zt":192.6,"pa":130.2,"sum":322.8,"cum":-284.4,"r":0.0092,"cumR":-0.00543,"ev":"两账户均无成交"},{"d":"2026-12-16","zt":-21.4,"pa":-6.2,"sum":-27.6,"cum":-317.0,"r":-0.0007,"cumR":-0.006126,"ev":"平安清仓科创半导体ETF（实现+114.00）"},{"d":"2026-12-17","zt":-64.2,"pa":0.0,"sum":-64.2,"cum":-381.2,"r":-0.001713,"cumR":-0.007829,"ev":"中泰无成交；平安无交易（用户确认）"},{"d":"2026-12-18","zt":0.0,"pa":0.0,"sum":0.0,"cum":-381.2,"r":0.0,"cumR":-0.007829,"ev":"两账户均无成交（用户确认）"},{"d":"2026-12-21","zt":-224.4,"pa":-65.9,"sum":-290.3,"cum":-676.5,"r":-0.0078,"cumR":-0.015568,"ev":"中泰换仓（清仓科创50、买入红利低波24,500股）；平安再建仓科创半导体8,700股"},{"d":"2026-12-22","zt":269.5,"pa":-139.2,"sum":130.3,"cum":-551.2,"r":0.003510019583915867,"cumR":-0.012113,"ev":"中泰无成交；平安清仓科创半导体8,700股（实现-210.10）"},{"d":"2026-12-23","zt":220.5,"pa":0.0,"sum":220.5,"cum":-330.7,"r":0.005919831785496439,"cumR":-0.006264,"ev":"中泰无成交；平安无交易（用户确认）"},{"d":"2026-12-24","zt":-98.0,"pa":0.0,"sum":-98.0,"cum":-428.7,"r":-0.002615552716998797,"cumR":-0.008864,"ev":"中泰无成交；平安无交易（用户确认）"},{"d":"2026-12-25","zt":196.0,"pa":0.0,"sum":196.0,"cum":-232.7,"r":0.005244823546474756,"cumR":-0.003665,"ev":"两账户均无成交（用户确认）"},{"d":"2026-12-28","zt":98.0,"pa":0.0,"sum":98.0,"cum":-134.7,"r":0.002608729447604201,"cumR":-0.001066,"ev":"两账户均无成交（用户确认）"},{"d":"2026-12-29","zt":122.5,"pa":0.0,"sum":122.5,"cum":-12.2,"r":0.003252427107134684,"cumR":0.002183,"ev":"两账户均无成交（用户确认）"},{"d":"2026-12-30","zt":343.0,"pa":0.0,"sum":343.0,"cum":330.8,"r":0.009077272732084427,"cumR":0.01128,"ev":"两账户均无成交（用户确认）"},{"d":"2026-12-31","zt":-343.0,"pa":0.0,"sum":-343.0,"cum":-12.2,"r":-0.008995617062613691,"cumR":0.002183,"ev":"两账户均无成交（用户15:22确认）；中泰15:00持仓页截图"}],"trades":[{"d":"2026-12-08","t":"09:04","acct":"中泰","code":"—","name":"证券转银行","dir":"转出","px":null,"qty":null,"amt":-15517.61,"fee":0.0,"note":"建档日转出，基线已反映"},{"d":"2026-12-10","t":"15:00","acct":"平安","code":"—","name":"银证转入","dir":"转入","px":null,"qty":null,"amt":5000.0,"fee":0.0,"note":"纳入日志前转入"},{"d":"2026-12-14","t":"14:56","acct":"平安","code":"588170.SH","name":"科创半导体ETF华夏","dir":"买入","px":0.797,"qty":6200.0,"amt":-4946.4,"fee":5.0,"note":"建仓"},{"d":"2026-12-16","t":"14:00","acct":"平安","code":"588170.SH","name":"科创半导体ETF华夏","dir":"卖出","px":0.817,"qty":6200.0,"amt":5060.4,"fee":5.0,"note":"清仓；实现+114.00"},{"d":"2026-12-16","t":"15:00","acct":"平安","code":"—","name":"银证转入","dir":"转入","px":null,"qty":null,"amt":2000.0,"fee":0.0,"note":"确认此前推断转入"},{"d":"2026-12-21","t":"14:56","acct":"中泰","code":"588000.SH","name":"科创50ETF华夏","dir":"卖出","px":1.407,"qty":21400.0,"amt":30104.8,"fee":5.0,"note":"换仓卖出；实现-692.80"},{"d":"2026-12-21","t":"14:56","acct":"中泰","code":"512890.SH","name":"红利低波ETF华泰柏瑞","dir":"买入","px":1.227,"qty":24500.0,"amt":-30068.8,"fee":5.0,"note":"换仓买入"},{"d":"2026-12-21","t":"11:29","acct":"平安","code":"588170.SH","name":"科创半导体ETF华夏","dir":"买入","px":0.808,"qty":8700.0,"amt":-7034.6,"fee":5.0,"note":"再建仓（12-16清仓后）"},{"d":"2026-12-22","t":"11:29","acct":"平安","code":"588170.SH","name":"科创半导体ETF华夏","dir":"卖出","px":0.785,"qty":8700.0,"amt":6829.5,"fee":null,"note":"清仓；实现-210.10；卖出费App显示\"--\""}],"holdings":{"588000":{"qty":0,"cost":1.439,"date":"2026-12-18"},"588170":{"qty":0,"cost":0.809,"date":"2026-12-21"},"512890":{"qty":24500.0,"cost":1.227,"date":"2026-12-31"}}};</script>
@@ -980,16 +961,8 @@ function renderLedger(){const el=document.getElementById("lgLedger");if(!el)retu
 
 function renderParkChart(indPark){const el=document.getElementById("pChart");if(!el||!indPark||!indPark.close.length)return;const bars=DATA.daily.sh512890||[];
   el.innerHTML=`<div class="overline">③ 512890 红利低波ETF · 日线</div><h2>走势 · 最近 60 根</h2>${miniChart(indPark,60,[],bars.map(b=>b[0]),tradeMarks("512890"))}<div class="rotleg"><span class="rl"><i style="background:var(--sub)"></i>MA20</span><span class="rl"><i style="background:var(--acc)"></i>▲买</span><span class="rl"><i style="background:var(--up)"></i>▼卖</span><span class="sub">成交取台账 · 点按看详情</span></div>`}
-
-function flowLine(ind){ // 一句话资金去向（与关系图同口径 mainState；仅展示，不参与判定）
-  if(!ind)return"";const ms=mainState(ind),tag=k=>`<span class="fl-dot" style="background:var(${k})"></span>`;
-  if(ms.held)return ms.hit?tag("--up")+`资金在 <b>芯仓 588000</b> · <b>已破出场线 → 14:55 全卖，所得换入停泊 512890</b>`
-    :tag("--acc")+`资金在 <b>芯仓 588000</b> · 出场线 ${f4(ms.line)}（${ms.kind==="MA20"?"MA20":"棘轮"}）· 未破不动`;
-  if(ms.armed)return tag("--acc")+`资金在 <b>停泊 512890</b> · <b>四门全过 → 14:55 卖出 512890 买入 588000</b>（整百份，定额3万）`;
-  return tag("--down")+`资金在 <b>停泊 512890</b> 等待 · 四门 ${ms.gate.pass}/4 · 全过才流向 588000，现在不动`}
 function renderOverview(indMain,ind170,indPark,asof){
   const el=id=>document.getElementById(id);
-  const fl=document.getElementById("flowLine");if(fl)fl.innerHTML=flowLine(indMain);
   const nb=nextBarInfo();
   const d=new Date(),tm=d.getHours()*60+d.getMinutes(),trad=isTradingDay(todayStr());
   let hl="";if(trad){if(tm>=890&&tm<900)hl="m";else if((tm>=625&&tm<=635)||(tm>=688&&tm<=696)||(tm>=838&&tm<=845)||(tm>=896&&tm<900))hl="t"}
@@ -1232,12 +1205,12 @@ window.addEventListener("error",function(e){try{banner("脚本异常: "+e.messag
 let swX=0,swY=0,swT=0,swOK=false;
 document.addEventListener("touchstart",e=>{swOK=!e.target.closest("input,textarea,select,.scroll");swX=e.touches[0].clientX;swY=e.touches[0].clientY;swT=Date.now()},{passive:true});
 document.addEventListener("touchend",e=>{if(!swOK)return;const dx=e.changedTouches[0].clientX-swX,dy=e.changedTouches[0].clientY-swY;
-  if(Math.abs(dx)>70&&Math.abs(dx)>1.8*Math.abs(dy)&&Date.now()-swT<600){const o=["s-ov","s-main","s-t","s-park","s-log"];const i=o.indexOf(window.SEC||"s-ov");
+  if(Math.abs(dx)>70&&Math.abs(dx)>1.8*Math.abs(dy)&&Date.now()-swT<600){const o=["s-ov","s-main","s-t","s-park","s-log","s-rules"];const i=o.indexOf(window.SEC||"s-ov");
     if(i>-1)go(o[Math.max(0,Math.min(o.length-1,i+(dx<0?1:-1)))])}},{passive:true});
 function updEta(){document.querySelectorAll(".eta").forEach(e=>e.textContent=nextBarEta());const na=document.getElementById("nextAuto");if(na){const l=nextAutoSlot();na.textContent=l?"下次自动刷新 "+l:""}}
 setInterval(()=>{updEta();autoTick()},30000);
 window.SEC="s-ov";applyLedger();initFromEmbed();render();updEta();selfTest();
-document.addEventListener("keydown",e=>{if(e.target&&e.target.closest&&e.target.closest("input,select,textarea:not([readonly])"))return;const i="12345".indexOf(e.key);if(i>-1)go(["s-ov","s-main","s-t","s-park","s-log"][i])});
+document.addEventListener("keydown",e=>{if(e.target&&e.target.closest&&e.target.closest("input,select,textarea:not([readonly])"))return;const i="123456".indexOf(e.key);if(i>-1)go(["s-ov","s-main","s-t","s-park","s-log","s-rules"][i])});
 /*====BOOT_END====*/
 </script>
 <script>(function(){var el=document.getElementById("splash");if(!el)return;var skip=false;try{skip=sessionStorage.getItem("splashV")==="6.3"}catch(e){}if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)skip=true;if(skip){el.remove();return}var done=false,t0=Date.now(),loaded=document.readyState==="complete",n=0;function hide(){if(done)return;done=true;el.classList.add("hide");try{sessionStorage.setItem("splashV","6.3")}catch(e){}setTimeout(function(){el.remove()},500)}if(window.addEventListener)window.addEventListener("load",function(){loaded=true});function tick(){if(Date.now()-t0>=1500&&loaded){hide();return}if(++n>20){hide();return}setTimeout(tick,100)}el.addEventListener("click",hide);setTimeout(tick,1500);setTimeout(hide,3500)})();</script>
